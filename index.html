@@ -177,13 +177,13 @@ footer{max-width:640px;margin:8px auto 0;padding:0 14px 20px;text-align:center;f
   </div>
 </nav>
 
-<footer>PT Distribusi Air Santri · Survei Karyawan 2026 · v1.7<br>Anonim: tidak ada nama, email, nomor HP, maupun data perangkat yang dikirim.</footer>
+<footer>PT Distribusi Air Santri · Survei Karyawan 2026 · v1.8<br>Anonim: tidak ada nama, email, nomor HP, maupun data perangkat yang dikirim.</footer>
 
 <script>
 (function(){
 'use strict';
 var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwcr2YX1BnPE98Tp_1fWNq4z1cQuTuanUJeGkvgnvWmr8_Hbp1-BzA3rz0G_XcL4VV-Iw/exec';
-var VERSION = 'v1.7';
+var VERSION = 'v1.8';
 var K_DRAFT = 'sid26_draft', K_QUEUE = 'sid26_queue', K_DONE = 'sid26_done';
 var IS_TEST = /[?&]test=1\b/.test(location.search);
 
@@ -242,9 +242,9 @@ var SECTIONS = [
   {t:'Bagian 9 · Pelatihan yang Kakak butuhkan', h:'Supaya pelatihan di 2027 tepat sasaran dan benar-benar berguna buat kerja Kakak.', items:[
     {id:'T1', type:'multi', max:3, q:'Pelatihan apa yang paling Kakak butuhkan untuk kerja di DAS?', h:'Pilih 1 sampai 3.', o:['Keselamatan kerja & cara angkat galon yang aman','Berkendara aman & merawat armada','Melayani pelanggan & cara berkomunikasi','Teknik penjualan & pengetahuan produk','Excel / Google Sheets & aplikasi kerja di HP','Administrasi, pencatatan & pelaporan yang rapi','Mengelola keuangan pribadi','Kepemimpinan & cara memimpin tim','Kerja sama tim & komunikasi antar-bagian','Etos kerja & akhlak di tempat kerja']},
     {id:'T2', type:'single', q:'Cara belajar yang paling cocok buat Kakak:', h:'Pilih 1.', o:['Praktik langsung di lapangan bareng senior','Kelas tatap muka di kantor','Video pendek / materi di HP','Coaching satu-satu dari atasan']},
-    {id:'T3', type:'text', q:'Ada pelatihan lain yang Kakak inginkan? Tulis di sini.', h:'Boleh dikosongkan.'}
+    {id:'T3', type:'text', q:'Ada pelatihan lain yang Kakak inginkan? Tulis di sini.', h:'Wajib diisi. Kalau tidak ada, tulis "tidak ada".'}
   ]},
-  {t:'Bagian 10 · Curhat dikit', h:'Boleh singkat. Boleh juga dikosongkan, tapi cerita Kakak sangat membantu.', items:[
+  {t:'Bagian 10 · Curhat dikit', h:'Semua wajib diisi. Boleh singkat, yang penting jujur. Cerita Kakak sangat membantu.', items:[
     {id:'O1', type:'text', q:'Sebutkan satu hal yang bikin kerja di DAS ribet, padahal sebenarnya gampang diperbaiki.'},
     {id:'O2', type:'text', q:'Ceritakan satu momen tahun ini saat Kakak merasa paling dihargai, atau justru paling tidak dihargai, di DAS. Apa yang terjadi?'},
     {id:'O3', type:'text', q:'Menurut Kakak, perbaikan apa yang paling perlu segera dilakukan oleh Manajemen di 2027?'},
@@ -297,7 +297,7 @@ function renderSections(){
         if (type === 'multi') html += '<div class="cnt" id="cnt_' + it.id + '">Terpilih 0 dari maksimal ' + it.max + '</div>';
         if (it.other) html += '<div class="lain" id="lain_' + it.id + '"><input type="text" id="t_' + it.id + '_lain" maxlength="200" placeholder="Tulis fasilitas yang Kakak maksud..." aria-label="Lainnya, tulis sendiri"></div>';
       }
-      html += '<div class="miss-msg">' + (type==='multi' ? 'Pilih minimal 1 ya, Kak.' : (it.other ? 'Yang ini belum lengkap ya, Kak.' : 'Yang ini belum dijawab ya, Kak.')) + '</div>';
+      html += '<div class="miss-msg">' + (type==='text' ? 'Wajib diisi ya, Kak (minimal 3 huruf). Kalau tidak ada, tulis "tidak ada".' : type==='multi' ? 'Pilih minimal 1 ya, Kak.' : (it.other ? 'Yang ini belum lengkap ya, Kak.' : 'Yang ini belum dijawab ya, Kak.')) + '</div>';
       html += '</div>';
     });
     html += '</section>';
@@ -363,6 +363,7 @@ function bind(){
     } else {
       var id = t.id.slice(2); ans[id] = t.value;
       el('c_' + id).textContent = t.value.length;
+      var tit = itemById(id); if (tit && isAnswered(tit)) el('q_' + id).classList.remove('miss');
     }
     saveDraft();
   });
@@ -387,7 +388,7 @@ function restore(){
 
 function isAnswered(it){
   var type = it.type || 'likert', v = ans[it.id];
-  if (type === 'text') return true;
+  if (type === 'text') return String(v || '').replace(/[^A-Za-z0-9\u00C0-\u024F]/g, '').length >= 3;
   if (type === 'multi') return Array.isArray(v) && v.length >= 1 && v.length <= it.max;
   if (type === 'likert') return v >= 1 && v <= 5;
   if (type === 'nps') return typeof v === 'number' && v >= 0 && v <= 10;
