@@ -68,6 +68,11 @@ h2{font-size:20px;line-height:1.3;margin:2px 0 6px;color:var(--gd)}
 .opt:active{transform:scale(.99)}
 .opt.sel{border-color:var(--g);background:var(--gl)}
 .opt.sel .dot{border-color:var(--g);background:var(--g)}
+.nps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:6px}
+.np{position:relative;display:flex;align-items:center;justify-content:center;height:48px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:18px;font-weight:800;cursor:pointer;user-select:none}
+.np input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.np.sel{border-color:var(--g);background:var(--g);color:#fff}
+.npl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px}
 .opt.sel .dot::after{content:"";width:9px;height:9px;border-radius:50%;background:#fff}
 .opt.cb.sel .dot::after{width:6px;height:11px;border-radius:0;background:none;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .opt.dis{opacity:.45}
@@ -125,7 +130,7 @@ footer{max-width:640px;margin:8px auto 0;padding:0 14px 20px;text-align:center;f
         <li><span class="ic">1</span><span><b>Anonim 100%.</b> Tanpa nama, tanpa email, tidak ada yang bisa melacak.</span></li>
         <li><span class="ic">2</span><span><b>Tidak ada jawaban benar atau salah.</b> Jawab sesuai yang Kakak rasakan, bukan yang "aman".</span></li>
         <li><span class="ic">3</span><span>Jawaban Kakak <b>tidak berpengaruh</b> ke gaji, KPI, atau penilaian kerja.</span></li>
-        <li><span class="ic">4</span><span>Cuma <b>± 8 menit</b>.</span></li>
+        <li><span class="ic">4</span><span>Cuma <b>± 10 menit</b>.</span></li>
         <li><span class="ic">5</span><span>Hasil survei ini <b>sangat berguna sebagai bahan pembahasan di Raker DAS 2026</b>, untuk perbaikan PT DAS di tahun 2027.</span></li>
       </ul>
       <div class="bism">Bismillah, yuk mulai!</div>
@@ -172,13 +177,13 @@ footer{max-width:640px;margin:8px auto 0;padding:0 14px 20px;text-align:center;f
   </div>
 </nav>
 
-<footer>PT Distribusi Air Santri · Survei Karyawan 2026 · v1.4<br>Anonim: tidak ada nama, email, nomor HP, maupun data perangkat yang dikirim.</footer>
+<footer>PT Distribusi Air Santri · Survei Karyawan 2026 · v1.7<br>Anonim: tidak ada nama, email, nomor HP, maupun data perangkat yang dikirim.</footer>
 
 <script>
 (function(){
 'use strict';
 var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwcr2YX1BnPE98Tp_1fWNq4z1cQuTuanUJeGkvgnvWmr8_Hbp1-BzA3rz0G_XcL4VV-Iw/exec';
-var VERSION = 'v1.5';
+var VERSION = 'v1.7';
 var K_DRAFT = 'sid26_draft', K_QUEUE = 'sid26_queue', K_DONE = 'sid26_done';
 var IS_TEST = /[?&]test=1\b/.test(location.search);
 
@@ -221,16 +226,25 @@ var SECTIONS = [
     {id:'E5', q:'Saya yakin hasil survei ini bakal ditindaklanjuti, bukan sekadar formalitas.'},
     {id:'G1', q:'Secara keseluruhan, saya puas kerja di DAS tahun ini.'}
   ]},
-  {t:'Bagian 7 · Kakak yang menentukan', items:[
+  {t:'Bagian 7 · Semangat Kakak di DAS', h:'Bagian ini mengukur seberapa besar semangat dan keterikatan Kakak dengan DAS. Jawab jujur, ya.', lk:true, items:[
+    {id:'K1', q:'Saya bangga bilang ke orang lain kalau saya kerja di DAS.'},
+    {id:'K2', q:'Saya ingin tetap kerja di DAS, setidaknya 2 tahun ke depan.'},
+    {id:'K3', q:'Belakangan ini saya jarang kepikiran pindah kerja ke tempat lain.'},
+    {id:'K4', q:'Saya berangkat kerja dengan semangat, bukan karena terpaksa.'},
+    {id:'K5', q:'Saya mau kerja ekstra kalau itu membantu tim atau pelanggan DAS.'},
+    {id:'K6', q:'Kerja saya di DAS terasa bermakna dan bernilai ibadah buat saya.'},
+    {id:'NPS', n:'K7', type:'nps', q:'Seberapa besar Kakak mau mengajak teman atau saudara untuk kerja di DAS?', h:'0 = sama sekali tidak mau · 10 = sangat mau'}
+  ]},
+  {t:'Bagian 8 · Kakak yang menentukan', items:[
     {id:'P1', type:'multi', max:2, q:'Kalau tahun depan DAS cuma bisa memperbaiki 2 hal dulu, Kakak pilih yang mana?', h:'Pilih 1 atau 2.', o:['Gaji pokok naik bertahap','Rute / beban kerja lebih masuk akal','Ada supervisor yang jelas di tiap bagian','Jalur karir & pelatihan yang jelas','Alat kerja & armada lebih layak','Aturan lebih adil & konsisten','Pimpinan lebih terbuka soal kondisi perusahaan']},
     {id:'P2', type:'single', other:'Lainnya', q:'Fasilitas non-uang yang paling berharga buat Kakak:', h:'Pilih 1.', o:['Seragam & perlengkapan kerja','Jam kerja lebih fleksibel / cuti tambahan','Santunan / asuransi tambahan','Pembinaan rohani & kajian rutin','Lainnya']}
   ]},
-  {t:'Bagian 8 · Pelatihan yang Kakak butuhkan', h:'Supaya pelatihan di 2027 tepat sasaran dan benar-benar berguna buat kerja Kakak.', items:[
+  {t:'Bagian 9 · Pelatihan yang Kakak butuhkan', h:'Supaya pelatihan di 2027 tepat sasaran dan benar-benar berguna buat kerja Kakak.', items:[
     {id:'T1', type:'multi', max:3, q:'Pelatihan apa yang paling Kakak butuhkan untuk kerja di DAS?', h:'Pilih 1 sampai 3.', o:['Keselamatan kerja & cara angkat galon yang aman','Berkendara aman & merawat armada','Melayani pelanggan & cara berkomunikasi','Teknik penjualan & pengetahuan produk','Excel / Google Sheets & aplikasi kerja di HP','Administrasi, pencatatan & pelaporan yang rapi','Mengelola keuangan pribadi','Kepemimpinan & cara memimpin tim','Kerja sama tim & komunikasi antar-bagian','Etos kerja & akhlak di tempat kerja']},
     {id:'T2', type:'single', q:'Cara belajar yang paling cocok buat Kakak:', h:'Pilih 1.', o:['Praktik langsung di lapangan bareng senior','Kelas tatap muka di kantor','Video pendek / materi di HP','Coaching satu-satu dari atasan']},
     {id:'T3', type:'text', q:'Ada pelatihan lain yang Kakak inginkan? Tulis di sini.', h:'Boleh dikosongkan.'}
   ]},
-  {t:'Bagian 9 · Curhat dikit', h:'Boleh singkat. Boleh juga dikosongkan, tapi cerita Kakak sangat membantu.', items:[
+  {t:'Bagian 10 · Curhat dikit', h:'Boleh singkat. Boleh juga dikosongkan, tapi cerita Kakak sangat membantu.', items:[
     {id:'O1', type:'text', q:'Sebutkan satu hal yang bikin kerja di DAS ribet, padahal sebenarnya gampang diperbaiki.'},
     {id:'O2', type:'text', q:'Ceritakan satu momen tahun ini saat Kakak merasa paling dihargai, atau justru paling tidak dihargai, di DAS. Apa yang terjadi?'},
     {id:'O3', type:'text', q:'Menurut Kakak, perbaikan apa yang paling perlu segera dilakukan oleh Manajemen di 2027?'},
@@ -268,6 +282,10 @@ function renderSections(){
       if (type === 'text') {
         html += '<textarea id="t_' + it.id + '" maxlength="1000" placeholder="Tulis di sini (boleh singkat)..." aria-label="' + esc(it.q) + '"></textarea>';
         html += '<div class="chars"><span id="c_' + it.id + '">0</span>/1000</div>';
+      } else if (type === 'nps') {
+        html += '<div class="nps" role="radiogroup">';
+        for (var v = 0; v <= 10; v++) html += '<label class="np"><input type="radio" name="' + it.id + '" value="' + v + '"><span>' + v + '</span></label>';
+        html += '</div><div class="npl"><span>Tidak mau</span><span>Sangat mau</span></div>';
       } else {
         var opts = type === 'likert' ? LIKERT : it.o.map(function(o){ return [o, o]; });
         var inType = type === 'multi' ? 'checkbox' : 'radio';
@@ -329,12 +347,12 @@ function bind(){
       if (!t.checked && i > -1) arr.splice(i, 1);
       ans[id] = arr.slice(0, it.max);
     } else {
-      ans[id] = type === 'likert' ? Number(t.value) : t.value;
+      ans[id] = (type === 'likert' || type === 'nps') ? Number(t.value) : t.value;
     }
     syncUI(id);
     var box = el('q_' + id); if (box && isAnswered(it)) box.classList.remove('miss');
     saveDraft();
-    if (type === 'likert' || (type === 'single' && !it.other)) autoScrollNext(box);
+    if (type === 'likert' || type === 'nps' || (type === 'single' && !it.other)) autoScrollNext(box);
     if (it.other && ans[id] === it.other) setTimeout(function(){ el('t_' + id + '_lain').focus(); }, 50);
   });
   el('sections').addEventListener('input', function(e){
@@ -372,6 +390,7 @@ function isAnswered(it){
   if (type === 'text') return true;
   if (type === 'multi') return Array.isArray(v) && v.length >= 1 && v.length <= it.max;
   if (type === 'likert') return v >= 1 && v <= 5;
+  if (type === 'nps') return typeof v === 'number' && v >= 0 && v <= 10;
   if (!v) return false;
   if (it.other && v === it.other) return !!(ans[it.id + '_lain'] || '').trim();
   return true;
